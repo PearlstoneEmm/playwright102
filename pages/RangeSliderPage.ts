@@ -17,7 +17,7 @@ export class RangeSliderPage {
     await expect(this.defaultSlider).toHaveValue(value);
   }
 
-  // fill() on a range input sets the value and fires the input/change events
+  // Using fill to move the slider to desired output 
   async setSliderValue(value: string): Promise<void> {
     await this.defaultSlider.fill(value);
   }

@@ -46,8 +46,7 @@ export class InputFormPage {
     await this.submitButton.click();
   }
 
-  // Required-field errors are native browser validation bubbles, not DOM text,
-  // so read the message from the field's validationMessage property.
+  // To check the error inline validation 
   async expectRequiredMessageOn(field: Locator, expected: string): Promise<void> {
     await expect
       .poll(() => field.evaluate((el: HTMLInputElement) => el.validationMessage))

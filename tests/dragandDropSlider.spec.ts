@@ -8,12 +8,13 @@ test.describe('Selenium Playground - Drag and Drop Demo', () => {
 
     await rangeSlider.expectSliderValue(rangeSliderData.defaultValue);
 
-    // Move slider to 95
+    // Step 2: Move the slider to 95
     await rangeSlider.setSliderValue(rangeSliderData.targetValue);
 
-    // Slider now reports 95
+    // Step 3: Slider should be now placed at 95
     await rangeSlider.expectSliderValue(rangeSliderData.targetValue);
 
+    // Added to just take the exact screenshot when slider at 95
     await testInfo.attach('slider-at-95', {
       body: await rangeSlider.defaultSlider.screenshot(),
       contentType: 'image/png',

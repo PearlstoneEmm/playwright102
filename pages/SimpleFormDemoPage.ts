@@ -15,7 +15,6 @@ export class SimpleFormDemoPage {
     this.draganddropLink = page.getByRole('link', {name: 'Drag & Drop Sliders'});
     this.messageInput = page.getByRole('textbox', { name: 'Please enter your Message' });
     this.getCheckedValueButton = page.getByRole('button', { name: 'Get Checked Value' });
-    // The result paragraph sits inside the container labelled "Your Message:"
     this.displayedMessage = page.locator('p#message');
   }
 
@@ -49,7 +48,7 @@ export class SimpleFormDemoPage {
   }
 
   async expectDisplayedMessage(expected: string): Promise<void> {
-    // await this.page.waitForLoadState('networkidle');
+    // await this.page.waitForLoadState('networkidle'); works without this line
     await expect(this.displayedMessage).toContainText(expected);
   }
 }
