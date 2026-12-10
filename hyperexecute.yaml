@@ -1,7 +1,7 @@
 version: "0.1"
  
-user: gpsea0398
-key: LT_H3Y0KzBkoWQLxX7to0UoqOhbJjWkwLiIOgR3fDtPWGLPEpl
+user: *****
+key: *****
  
 runson: linux
  
