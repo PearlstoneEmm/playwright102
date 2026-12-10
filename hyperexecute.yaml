@@ -1,0 +1,35 @@
+version: "0.1"
+ 
+user: gpsea0398
+key: LT_H3Y0KzBkoWQLxX7to0UoqOhbJjWkwLiIOgR3fDtPWGLPEpl
+ 
+runson: linux
+ 
+# autosplit: true
+# concurrency: 2
+ 
+framework:
+name: playwright
+#  version: latest
+ 
+pre:
+    - npm install
+    - npx playwright install --with-deps
+ 
+ 
+testSuites:
+- npx playwright test
+ 
+artifacts:
+          download:
+          when: always
+          match:
+           - playwright-report/**
+           - test-results/**
+ 
+ 
+report: true
+partialReports:
+  frameworkName: testng
+  location: target/surefire-reports/html
+  type: html
